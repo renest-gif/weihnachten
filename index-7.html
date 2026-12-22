@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorbereitung 23. und 24. Dezember – Zutaten und Arbeitsschritte</title>
+<style>
+  :root{
+    --creme:#FAF7F1;
+    --nacht:#1F2A3C;
+    --terra:#B75C3C;
+    --linie:#E3DACB;
+    --weich:#6B6459;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--creme);
+    color:var(--nacht);
+    font-family:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+  }
+  .kopf{
+    background:var(--nacht);
+    color:var(--creme);
+    padding:28px 22px 22px;
+  }
+  .kopf-inner{max-width:860px;margin:0 auto}
+  .kopf h1{
+    font-family:"Lora",Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:30px;
+    line-height:1.2;
+    margin:0 0 6px;
+  }
+  .kopf p{margin:0;color:#CFC7B8;font-size:15px}
+  .leiste{
+    position:sticky;top:0;z-index:5;
+    background:var(--creme);
+    border-bottom:1px solid var(--linie);
+  }
+  .leiste-inner{
+    max-width:860px;margin:0 auto;
+    padding:12px 22px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .reiter{
+    display:flex;gap:6px;background:#EFE8DA;border-radius:999px;padding:4px;
+  }
+  .reiter button{
+    border:0;background:transparent;color:var(--nacht);
+    font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;cursor:pointer;
+  }
+  .reiter button.aktiv{background:var(--nacht);color:var(--creme)}
+  .knopf{
+    border:1px solid var(--linie);background:#fff;color:var(--nacht);
+    font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;cursor:pointer;
+  }
+  .knopf:hover{border-color:var(--terra);color:var(--terra)}
+  .fortschritt{margin-left:auto;font-size:14px;color:var(--weich);white-space:nowrap}
+  main{max-width:860px;margin:0 auto;padding:26px 22px 70px}
+  h2.tag{
+    font-family:"Lora",Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:24px;margin:0 0 4px;
+  }
+  .tag-unter{color:var(--weich);font-size:15px;margin:0 0 22px}
+  .schritt{
+    background:#fff;border:1px solid var(--linie);border-radius:14px;
+    padding:18px 20px 20px;margin:0 0 16px;
+    break-inside:avoid;
+  }
+  .schritt.erledigt{background:#F3F0E9;border-color:#D8D0C0}
+  .schritt-kopf{
+    display:flex;gap:14px;align-items:flex-start;
+    cursor:pointer;
+  }
+  .nr{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    background:var(--terra);color:#fff;font-weight:700;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+  .schritt.erledigt .nr{background:#A79E8C}
+  .titel-wrap{flex:1 1 auto;min-width:0}
+  .schritt-titel{
+    font-family:"Lora",Georgia,"Times New Roman",serif;font-size:21px;font-weight:400;
+    line-height:1.25;margin:0 0 6px;
+  }
+  .wann{
+    display:inline-block;font-size:13px;letter-spacing:.02em;
+    background:#F6E9E3;color:#8C3F25;border-radius:6px;padding:3px 9px;
+  }
+  .haken{
+    flex:0 0 auto;width:28px;height:28px;margin-top:4px;display:block;
+  }
+  .haken rect{fill:#fff;stroke:var(--terra);stroke-width:2}
+  .haken path{fill:none;stroke:#D8CFBE;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .schritt.erledigt .haken rect{fill:var(--terra)}
+  .schritt.erledigt .haken path{stroke:#fff}
+  .block-titel{
+    font-size:13px;text-transform:uppercase;letter-spacing:.09em;
+    color:var(--weich);margin:16px 0 8px;
+  }
+  ul.zutaten{list-style:none;margin:0;padding:0}
+  ul.zutaten li{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:3px 0;font-size:16px;cursor:pointer;
+  }
+  ul.zutaten{
+    columns:2 240px;column-gap:26px;
+  }
+  ul.zutaten li{
+    break-inside:avoid;-webkit-column-break-inside:avoid;
+  }
+  @media (max-width:560px){
+    ul.zutaten{columns:1}
+  }
+  ul.zutaten li .box{
+    flex:0 0 auto;width:20px;height:20px;margin-top:3px;display:block;
+  }
+  ul.zutaten li .box rect{fill:#fff;stroke:#B9AF9C;stroke-width:1.6}
+  ul.zutaten li .box path{fill:none;stroke:#C9BEA8;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  ul.zutaten li.abgehakt .box rect{fill:#B75C3C;stroke:#B75C3C}
+  ul.zutaten li.abgehakt .box path{stroke:#fff}
+  ul.zutaten li.abgehakt span.txt{color:#9A927F;text-decoration:line-through}
+  ul.mittel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  ul.mittel li{
+    background:#F3F0E9;border:1px solid var(--linie);border-radius:6px;
+    padding:3px 10px;font-size:14px;color:var(--weich);
+  }
+  ol.todo{margin:0;padding-left:22px}
+  ol.todo li{padding:2px 0;font-size:16px}
+  .fuss{
+    color:var(--weich);font-size:14px;margin-top:26px;
+    border-top:1px solid var(--linie);padding-top:14px;
+  }
+  .tag-bereich{display:none}
+  .tag-bereich.aktiv{display:block}
+  @media print{
+    .leiste{display:none}
+    .tag-bereich{display:block !important}
+    body{background:#fff;font-size:12pt}
+    .kopf{background:#fff;color:#000;border-bottom:2px solid #000}
+    .kopf p{color:#000}
+    .schritt{border:1px solid #999;page-break-inside:avoid}
+    .nr{background:#000}
+    .wann{background:#eee;color:#000}
+  }
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-inner">
+    <h1>Vorbereitung 23. und 24. Dezember</h1>
+    <p>Weihnachtsmenü 2026 für 6 Personen · Zutaten und Arbeitsschritte mit allen Mengen, plus Einkaufsliste</p>
+  </div>
+</header>
+
+<div class="leiste">
+  <div class="leiste-inner">
+    <div class="reiter">
+      <button id="tab23" class="aktiv" onclick="zeigeTag('23')">Mittwoch, 23.12.</button>
+      <button id="tab24" onclick="zeigeTag('24')">Donnerstag, 24.12.</button>
+      <button id="tabEinkauf" onclick="zeigeTag('einkauf')">Einkaufsliste</button>
+    </div>
+    <button class="knopf" onclick="zuruecksetzen()">Haken zurücksetzen</button>
+    <button class="knopf" onclick="window.print()">Drucken</button>
+    <div class="fortschritt" id="fortschritt">0 von 0 abgehakt</div>
+  </div>
+</div>
+
+<main>
+<section class="tag-bereich aktiv" id="bereich23">
+<h2 class="tag">Mittwoch, 23.12.</h2>
+<p class="tag-unter">Vortag: auftauen, vorkochen und vorbereiten. Die Reihenfolge ist so gewählt, dass Lange-Garendes zuerst läuft.</p>
+
+<section class="schritt" data-key="23-s1">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">1</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Fleisch auftauen</h3>
+    <span class="wann">Ab 12:00 Uhr · 12 bis 16 Stunden vor dem Festtag</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Entenbrüste à 400 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Hähnchenbrustfilet, 150 bis 180 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Küchenpapier, Gitter oder Teller</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Küchenpapier, Gitter oder Teller, Kühlschrank</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Entenbrüste und Hähnchenbrustfilet auspacken und trocken tupfen.</li>
+    <li>Auf ein Gitter oder einen Teller mit Küchenpapier legen.</li>
+    <li>Locker abdecken und 12 bis 16 Stunden im Kühlschrank auftauen lassen.</li>
+    <li>Erst am 24.12. würzen und braten.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s2">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">2</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Rotkohl aufwerten</h3>
+    <span class="wann">Am 23.12. vorkochen · am 24.12. nur erwärmen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Gläser Rotkohl (Kühne, ca. 1,5 kg)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">100 ml Rotwein oder Traubensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Preiselbeermarmelade</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Apfelessig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 TL Zitronensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zimtstange</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Lorbeerblätter</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 Nelken</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 säuerlicher Apfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL kalte Butter</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Topf mit Deckel, Messer, Schneidebrett, Kochlöffel, Reibe</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Rotkohl in einen Topf geben.</li>
+    <li>100 ml Rotwein mit 1 EL Preiselbeermarmelade aufkochen und zum Rotkohl geben.</li>
+    <li>Apfelessig, Zitronensaft, Zimtstange, Lorbeerblätter und Nelken zugeben.</li>
+    <li>Zugedeckt 20 bis 25 Minuten schwach erhitzen.</li>
+    <li>Gewürze entfernen, mit Salz und Pfeffer abschmecken.</li>
+    <li>Abkühlen lassen und kalt stellen.</li>
+    <li>Am 24.12.: Apfel fein reiben, kurz vor dem Servieren unterheben, 1 EL kalte Butter unterschwenken.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s3">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">3</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Entenfond-Sauce vorkochen</h3>
+    <span class="wann">Am 23.12. vorkochen · am 24.12. erwärmen und mit kalter Butter abbinden</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zwiebel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Karotte</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">etwas Sellerie</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Butterschmalz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Tomatenmark</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">150 ml Rotwein</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">400 ml Entenfond</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Lorbeerblatt</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Pimentkörner</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">4 Pfefferkörner</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zweig Thymian</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, Topf, Kochlöffel, feines Sieb, Schneebesen, Schüssel</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Zwiebel, Karotte und Sellerie klein würfeln.</li>
+    <li>In 1 EL Butterschmalz dunkel anrösten.</li>
+    <li>1 EL Tomatenmark mitrösten.</li>
+    <li>Mit 150 ml Rotwein ablöschen und fast vollständig einkochen.</li>
+    <li>400 ml Entenfond, Lorbeerblatt, Piment, Pfefferkörner und Thymian zugeben.</li>
+    <li>20 bis 25 Minuten auf die Hälfte einkochen.</li>
+    <li>Fein passieren, mit Salz und Pfeffer abschmecken.</li>
+    <li>Abkühlen lassen und kalt stellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s4">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">4</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Vegetarische Gemüsesauce vorkochen</h3>
+    <span class="wann">Am 23.12. vorkochen · am 24.12. erwärmen und mit kalter Butter abbinden</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zwiebel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Karotte</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">etwas Sellerie</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Olivenöl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Tomatenmark</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">10 g getrocknete Steinpilze</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">75 ml Rotwein oder Traubensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">250 ml Gemüsebrühe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 TL Sojasauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Lorbeerblatt</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Pimentkorn</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zweig Thymian</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, Topf, Kochlöffel, feines Sieb, Schneebesen, Schüssel</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Zwiebel, Karotte und Sellerie klein würfeln.</li>
+    <li>In 1 EL Olivenöl dunkel anrösten.</li>
+    <li>1 EL Tomatenmark und 10 g Steinpilze mitrösten.</li>
+    <li>Mit 75 ml Rotwein ablöschen und einkochen.</li>
+    <li>250 ml Gemüsebrühe, 1 TL Sojasauce, Lorbeerblatt, Pimentkorn und Thymian zugeben.</li>
+    <li>20 bis 25 Minuten einkochen.</li>
+    <li>Passieren, abschmecken, kalt stellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s5">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">5</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Suppe kochen</h3>
+    <span class="wann">Am 23.12. vorkochen · am 24.12. nur sanft erwärmen, nicht kochen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">600 g Pastinaken</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Zwiebel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Knoblauchzehe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 reife Birnen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 EL Butter</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">750 ml Gemüsebrühe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">200 ml Schlagsahne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">½ Zitrone (Saft)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer, Muskat</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, großer Topf, Kochlöffel, Pürierstab</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Pastinaken schälen und würfeln.</li>
+    <li>Zwiebel und Knoblauch fein würfeln.</li>
+    <li>Birnen schälen, entkernen und würfeln.</li>
+    <li>2 EL Butter erhitzen, Zwiebel und Knoblauch glasig dünsten.</li>
+    <li>Pastinaken und Birnen 3 bis 4 Minuten mitdünsten.</li>
+    <li>Mit 750 ml Gemüsebrühe ablöschen und ca. 20 Minuten weich köcheln.</li>
+    <li>200 ml Sahne angießen und sehr fein pürieren.</li>
+    <li>Mit Zitronensaft, Salz, Pfeffer und Muskat abschmecken.</li>
+    <li>Abkühlen lassen und kalt stellen. Ergibt ca. 1,2 l, also etwa 200 ml pro Person.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s6">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">6</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Walnüsse karamellisieren und hacken</h3>
+    <span class="wann">Am 23.12. vorbereiten · am 24.12. für Salat und Suppe</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">120 g Walnusskerne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1,5 EL Honig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">50 g Walnüsse für die Parmesan-Taler</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Pfanne, Kochlöffel, Backpapier, Messer, Dose</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>120 g Walnusskerne ohne Fett in der Pfanne rösten.</li>
+    <li>1,5 EL Honig zugeben und karamellisieren lassen.</li>
+    <li>Auf Backpapier auskühlen lassen, grob brechen, luftdicht lagern.</li>
+    <li>50 g Walnüsse für die Parmesan-Taler fein hacken.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s7">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">7</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Parmesan-Taler backen</h3>
+    <span class="wann">Am 23.12. backen · am 24.12. zum Startgetränk reichen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">120 g Parmesan am Stück</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">50 g Walnüsse (gehackt)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 TL Rosmarinnadeln</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Olivenöl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">schwarzer Pfeffer</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Reibe, Messer, Schüssel, Esslöffel, Backblech mit Backpapier, Dose</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Parmesan fein reiben.</li>
+    <li>Mit den gehackten Walnüssen und gehacktem Rosmarin mischen.</li>
+    <li>Je 1 EL Häufchen auf Backpapier setzen und flach drücken.</li>
+    <li>Bei 180 °C Ober-/Unterhitze 4 bis 6 Minuten backen.</li>
+    <li>Auf dem Blech auskühlen lassen, luftdicht lagern.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s8">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">8</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Krokant herstellen</h3>
+    <span class="wann">Am 23.12. herstellen · am 24.12. zum Bratapfel</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">100 g Mandeln</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">50 g Zucker</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Honig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Prise Zimt</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Pfanne, Kochlöffel, Messer, Backpapier, Dose</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>100 g Mandeln grob hacken.</li>
+    <li>50 g Zucker hell karamellisieren.</li>
+    <li>1 EL Honig, die Mandeln und 1 Prise Zimt zugeben und verrühren.</li>
+    <li>Dünn auf Backpapier streichen, auskühlen lassen.</li>
+    <li>In Stücke brechen und luftdicht lagern.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s9">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">9</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Himbeerdressing ansetzen</h3>
+    <span class="wann">Am 23.12. anrühren · am 24.12. mit dem Öl fertigstellen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">4 bis 5 EL Himbeeressig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 bis 3 TL kernlose Himbeermarmelade</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1,5 TL Dijonsenf</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1,5 TL Honig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 bis 7 EL Olivenöl (separat aufbewahren)</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Schüssel, Schneebesen, kleiner Löffel, Glas mit Deckel</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Himbeeressig, Himbeermarmelade, Dijonsenf und Honig glatt rühren.</li>
+    <li>Mit Salz und Pfeffer abschmecken.</li>
+    <li>Das Olivenöl noch nicht zugeben, sondern separat aufbewahren.</li>
+    <li>Am 24.12. das Öl langsam unterschlagen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s10">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">10</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Bratapfel-Füllung anmischen</h3>
+    <span class="wann">Am 23.12. anmischen · am 24.12. in die Äpfel füllen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">75 g Marzipan-Rohmasse</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">45 g weiche Butter</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 EL Mandeln</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 EL Walnüsse</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 EL Cranberries</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1,5 TL Zimt</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 EL brauner Zucker</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schüssel, Gabel, Frischhaltefolie</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>75 g Marzipan klein schneiden.</li>
+    <li>Mit 45 g weicher Butter verkneten.</li>
+    <li>3 EL Mandeln, 3 EL Walnüsse und 3 EL Cranberries zugeben.</li>
+    <li>1,5 TL Zimt und 2 EL braunen Zucker einarbeiten.</li>
+    <li>Kalt stellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s11">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">11</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Ziegenkäse-Rolle in Scheiben schneiden</h3>
+    <span class="wann">Am 23.12. schneiden · am 24.12. auf den Salat setzen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Rolle Ziegenkäse (ca. 150 bis 180 g)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 Scheiben (ca. 1 cm dick)</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, Backpapier, Dose oder Teller</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Rolle Ziegenkäse aus dem Kühlschrank nehmen.</li>
+    <li>In 6 Scheiben von ca. 1 cm Dicke schneiden. Das Messer vorher kurz in heißes Wasser tauchen, dann klebt der Käse nicht.</li>
+    <li>Scheiben auf Backpapier legen und bis zum Servieren kalt stellen.</li>
+    <li>Zucker ist nicht nötig: Am 24.12. wird jede Scheibe mit ½ TL Honig bestrichen und mit dem Brenner karamellisiert.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s12">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">12</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Knödel A mit Speck (5 Portionen)</h3>
+    <span class="wann">Am 23.12. ansetzen und rollen · am 24.12. 20 Minuten garen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">250 g frische Brötchen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">375 g Laugenbrötchen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">100 g Zwiebeln</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">125 g Speckwürfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">125 ml Milch</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">125 g Sahne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 Eier</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Bund Petersilie</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Butterschmalz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer, Majoran</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Stoffwindel oder Geschirrtuch, Küchengarn</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, Pfanne, Kochlöffel, Schüssel, Stoffwindel oder Geschirrtuch, Küchengarn, Schere, großer Topf</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>250 g Brötchen und 375 g Laugenbrötchen in kleine Würfel schneiden.</li>
+    <li>100 g Zwiebeln und 125 g Speck in Butterschmalz glasig dünsten.</li>
+    <li>Mit 125 ml Milch und 125 g Sahne ablöschen, kurz aufkochen.</li>
+    <li>Mit Salz, Pfeffer und Majoran würzen und über die Brötchen gießen.</li>
+    <li>Einmal verrühren und abkühlen lassen.</li>
+    <li>1 Bund Petersilie hacken und mit 3 Eiern unterkneten.</li>
+    <li>15 Minuten ziehen lassen.</li>
+    <li>In eine Stoffwindel rollen, verschnüren und als „A mit Speck“ markieren.</li>
+    <li>Kalt stellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="23-s13">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">13</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Knödel B ohne Speck (1 Portion)</h3>
+    <span class="wann">Am 23.12. ansetzen und rollen · am 24.12. 20 Minuten garen</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">60 g frische Brötchen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">90 g Laugenbrötchen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">25 g Zwiebeln</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Butterschmalz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">30 ml Milch</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">30 g Sahne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Ei</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">¼ Bund Petersilie</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer, Majoran</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Messer, Schneidebrett, Pfanne, Kochlöffel, Schüssel, Geschirrtuch, Küchengarn, Schere, großer Topf</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>60 g Brötchen und 90 g Laugenbrötchen in kleine Würfel schneiden.</li>
+    <li>25 g Zwiebeln in Butterschmalz glasig dünsten.</li>
+    <li>Mit 30 ml Milch und 30 g Sahne ablöschen und würzen.</li>
+    <li>Über die Brötchen gießen.</li>
+    <li>1 Ei und ¼ Bund gehackte Petersilie unterkneten.</li>
+    <li>Rollen, verschnüren und als „B ohne Speck“ markieren.</li>
+    <li>Teig zu weich: etwas Laugenbrötchen nachlegen.</li>
+  </ol>
+</section>
+</section>
+
+<section class="tag-bereich" id="bereich24">
+<h2 class="tag">Donnerstag, 24.12.</h2>
+<p class="tag-unter">Festtag: Der Zeitplan beginnt um 15:30 Uhr, serviert wird ab 18:00 Uhr.</p>
+
+<section class="schritt" data-key="24-s1">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">1</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Kalte Basis und Vorbereitung</h3>
+    <span class="wann">15:30 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">250 g Feldsalat</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">30 bis 40 g eiskalte Butter (Entensauce)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">20 g eiskalte Butter (Gemüsesauce)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Krokant, Parmesan-Taler (vom 23.12.)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Rotkohl, Suppe, beide Saucen (vom 23.12.)</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Rotkohl, Suppe und beide Saucen aus dem Kühlschrank nehmen.</li>
+    <li>250 g Feldsalat verlesen, waschen und trocken schleudern.</li>
+    <li>Abgedeckt kalt stellen.</li>
+    <li>Butter in kleine Würfel schneiden und kalt stellen.</li>
+    <li>Krokant und Parmesan-Taler bereitstellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s2">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">2</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">[[person-FBLPMB]], Entenersatz und Vanillemilch</h3>
+    <span class="wann">16:30 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Apfelessig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Apfel (für den [[person-FBLPMB]])</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Portion Entenersatz (Mock Duck aus der Dose, ca. 280 bis 300 g Abtropfgewicht)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: 2 EL Sojasauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: 1 EL Öl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: 1 TL Ahornsirup</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: ½ TL Fünf-Gewürze-Pulver</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: ½ TL Knoblauchpulver</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: ½ TL geriebener Ingwer</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: 1 TL Reisessig</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Marinade: Pfeffer</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 TL Speisestärke (für die knusprige Oberfläche)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Glasur (optional): 1 EL Hoisinsoße, 1 TL Sojasauce, 1 TL Ahornsirup</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">400 ml Milch</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">150 g Schlagsahne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Vanilleschote</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">5 Eigelb</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">40 bis 50 g Zucker</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Küchenpapier, Schüssel, Pinsel, Zange, Heißluftfritteuse, Schneidebrett, Messer</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>[[person-FBLPMB]] schwach erwärmen und mit Salz, Pfeffer und 1 EL Apfelessig abschmecken.</li>
+    <li>Den geriebenen Apfel erst kurz vor dem Servieren unterheben.</li>
+    <li>Entenersatz abgießen, die Flüssigkeit auffangen und die Stücke kräftig ausdrücken.</li>
+    <li>Große Stücke mit den Fingern zerzupfen und mit Küchenpapier trocken tupfen.</li>
+    <li>Marinade aus Sojasauce, Öl, Ahornsirup, Fünf-Gewürze-Pulver, Knoblauchpulver, Ingwer, Reisessig und Pfeffer verrühren.</li>
+    <li>Entenersatz mit der Marinade mischen und 15 bis 30 Minuten ziehen lassen.</li>
+    <li>1 TL Speisestärke unterheben, bis die Stücke dünn überzogen sind.</li>
+    <li>Abgedeckt kalt stellen bis 18:35 Uhr. Dann in die Heißluftfritteuse, 180 °C, ca. 30 Minuten (Schritt 9).</li>
+    <li>400 ml Milch, 150 g Sahne und die ausgekratzte Vanilleschote aufkochen.</li>
+    <li>Vom Herd ziehen.</li>
+    <li>5 Eigelb mit 40 bis 50 g Zucker schaumig rühren.</li>
+    <li>Die heiße Vanillemilch langsam einrühren und bis zum Dessert bereitstellen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s3">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">3</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Knödel garen</h3>
+    <span class="wann">17:00 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Knödel A und B (vom 23.12.)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salzwasser</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">zwei Holzlöffel</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Reichlich Salzwasser zum Sieden bringen.</li>
+    <li>Beide Rollen hineingeben und 20 Minuten garen.</li>
+    <li>Ab und zu mit zwei Holzlöffeln drehen.</li>
+    <li>Aus dem Wasser heben und abtropfen lassen. Angebraten werden die Knödel erst um 19:00 Uhr in Butterschmalz (Schritt 11).</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s4">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">4</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Fleisch und Bratäpfel vorbereiten</h3>
+    <span class="wann">17:15 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Entenbrüste</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, Pfeffer</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Hähnchenbrustfilet</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, milder Pfeffer</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 säuerliche Äpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Bratapfel-Füllung (vom 23.12.)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">100 bis 150 ml Apfelsaft</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Ofen auf 100 °C Ober-/Unterhitze vorheizen.</li>
+    <li>3 Äpfel aushöhlen und mit der Marzipanfüllung füllen.</li>
+    <li>In eine Auflaufform setzen und 100 bis 150 ml Apfelsaft angießen.</li>
+    <li>Kalt stellen. Die Äpfel kommen erst nach dem Hauptgang in den Ofen.</li>
+    <li>Entenbrüste und Hühnerbrust trocken tupfen.</li>
+    <li>Entenhaut rautenförmig einschneiden, nicht ins Fleisch schneiden.</li>
+    <li>Fleischseite pfeffern, Hühnerbrust salzen und mild pfeffern.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s5">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">5</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Startgetränk und Parmesan-Taler</h3>
+    <span class="wann">17:30 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 bis 4 cl Frangelico</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 cl Cranberrysaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">8 bis 10 cl Sekt (alkoholfrei: alkoholfreier Sekt)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Schuss Sodawasser</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Spritzer Limettensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Eiswürfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Cranberries, Limettenscheibe oder Rosmarin</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Parmesan-Taler</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Weinglas mit Eiswürfeln füllen.</li>
+    <li>Frangelico, Cranberrysaft und Limettensaft darüber gießen.</li>
+    <li>Mit Sekt und Sodawasser auffüllen und sanft umrühren.</li>
+    <li>Mit Cranberries und Limettenscheibe oder Rosmarin garnieren.</li>
+    <li>Parmesan-Taler dazu reichen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s6">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">6</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Salat vorbereiten</h3>
+    <span class="wann">17:50 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Birnen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Zitronensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Feldsalat</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Himbeerdressing (vom 23.12.)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 bis 7 EL Olivenöl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 Scheiben Ziegenkäse (vom 23.12.)</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>2 Birnen in dünne Spalten schneiden und mit Zitronensaft mischen.</li>
+    <li>6 bis 7 EL Olivenöl unter das Dressing schlagen.</li>
+    <li>Feldsalat mit dem Dressing anmachen, noch nicht anrichten.</li>
+    <li>Ziegenkäse-Scheiben kalt lassen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s7">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">7</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Salat anrichten, Ente starten</h3>
+    <span class="wann">18:00 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">6 Scheiben Ziegenkäse</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">½ TL Honig je Scheibe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">karamellisierte Walnüsse</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Brenner</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 Entenbrüste</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Salat auf Tellern anrichten, Birnenspalten und Walnüsse verteilen.</li>
+    <li>Ziegenkäse-Scheiben mit ½ TL Honig bestreichen. Zucker ist nicht nötig, der Honig karamellisiert unter dem Brenner.</li>
+    <li>Mit dem Brenner aus 5 bis 8 cm Abstand karamellisieren und sofort aufsetzen.</li>
+    <li>Entenbrüste salzen und mit der Hautseite nach unten in eine kalte Pfanne legen.</li>
+    <li>Bei mittlerer Hitze 8 bis 10 Minuten Fett ausbraten, zwischendurch abgießen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s8">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">8</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Suppe und Schaum</h3>
+    <span class="wann">18:20 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Suppe (vom 23.12.)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Birne in Spalten</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">karamellisierte Walnüsse</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Kürbiskernöl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Schaum: 250 ml Birnensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Schaum: 50 ml Gemüsebrühe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Schaum: 2 EL Zitronensaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Schaum: 1 Prise Salz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 CO2-Kapsel</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Suppe sanft erwärmen, nicht kochen.</li>
+    <li>Auf vorgewärmte Teller füllen.</li>
+    <li>Birnenspalten und Walnüsse einlegen, Kürbiskernöl darüber träufeln.</li>
+    <li>Schaum aus dem CO2-Sahnespender aufsetzen.</li>
+    <li>Sofort servieren.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s9">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">9</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Hauptgang starten: Ente und Entenersatz</h3>
+    <span class="wann">ca. 18:35 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenbrüste</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenersatz und Marinade</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenfond-Sauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Gemüsesauce</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Pfanne, Backblech mit Gitter, Fleischthermometer, Heißluftfritteuse, Pinsel, Zange</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Entenbrüste wenden und 2 Minuten auf der Fleischseite anbraten.</li>
+    <li>Bei 100 °C Ober-/Unterhitze mit Haut nach oben 15 bis 20 Minuten garen.</li>
+    <li>Kerntemperatur 58 bis 62 °C. Der Ofen bleibt auf 100 °C.</li>
+    <li>Entenersatz in die Heißluftfritteuse geben, 180 °C, ca. 30 Minuten, von 18:35 bis 19:05 Uhr.</li>
+    <li>Nach 15 Minuten wenden und mit Marinade bepinseln. Die Hühnerbrust kommt gleichzeitig mit hinein (Schritt 10).</li>
+    <li>Beide [[person-UBXLAC]] schwach erwärmen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s10">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">10</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Hühnerbrust in der Heißluftfritteuse</h3>
+    <span class="wann">ca. 18:35 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 Hähnchenbrustfilet</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">1 EL Öl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Salz, milder Pfeffer</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Küchenpapier, Heißluftfritteuse, Zange, Fleischthermometer</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Hähnchenbrust trocken tupfen, salzen und mild pfeffern.</li>
+    <li>Mit 1 EL Öl einreiben.</li>
+    <li>Um 18:35 Uhr zusammen mit dem Entenersatz in die Heißluftfritteuse geben, 180 °C.</li>
+    <li>Nach ca. 15 bis 18 Minuten die Kerntemperatur prüfen, mindestens 72 bis 75 °C.</li>
+    <li>Herausnehmen und 2 bis 3 Minuten ruhen lassen. Der Ofen bleibt für die Entenbrust auf 100 °C.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s11">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">11</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">[[person-UBXLAC]] abbinden, Knödel anbraten</h3>
+    <span class="wann">ca. 19:00 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">30 bis 40 g eiskalte Butter (Entensauce)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">20 g eiskalte Butter (Gemüsesauce)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Knödel A und B</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Butterschmalz zum Anbraten</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsmittel</div>
+  <ul class="mittel">
+    <li>Topf, Pfanne, Schneebesen, Messer, Teller</li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Fleisch 2 bis 3 Minuten ruhen lassen und tranchieren.</li>
+    <li>[[person-UBXLAC]] vom Herd ziehen, nicht mehr kochen.</li>
+    <li>Eiskalte Butter mit dem Schneebesen unterschlagen.</li>
+    <li>Knödel auswickeln und in ca. 1 cm dicke Scheiben schneiden.</li>
+    <li>Butterschmalz in der Pfanne erhitzen und die Knödelscheiben je Seite ca. 4 Minuten goldbraun anbraten.</li>
+    <li>Teller vorbereiten.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s12">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">12</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Hauptgang servieren</h3>
+    <span class="wann">19:10 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenbrust (4 Erwachsene)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Hühnerbrust (Kind)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenersatz (vegetarisch)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Knödel A (4 Erwachsene und das Kind)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Knödel B (vegetarisch)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Rotkohl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Entenfond-Sauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Gemüsesauce</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Entenbrust für die 4 Erwachsenen anrichten.</li>
+    <li>Hühnerbrust für das Kind, Entenersatz für den vegetarischen Gast.</li>
+    <li>Angebratene Knödel: A für 4 Erwachsene und das Kind, B vegetarisch.</li>
+    <li>Rotkohl und beide Saucen dazu geben.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s13">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">13</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Bratäpfel in den Ofen, Krokant reichen</h3>
+    <span class="wann">ca. 19:15 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 gefüllte Äpfel in der Auflaufform mit Apfelsaft</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Zimt-Mandel-Krokant</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Ofen auf 180 °C Ober-/Unterhitze hochheizen.</li>
+    <li>Die gefüllten Äpfel 25 bis 35 Minuten backen.</li>
+    <li>In der Zwischenzeit den Krokant in kleinen Stücken reichen.</li>
+    <li>Zeit für ein Gespräch am Tisch lassen.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s14">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">14</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Vanillesauce und White Nut Russian</h3>
+    <span class="wann">ca. 19:45 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Vanillemasse (Milch, Sahne, Eigelb, Zucker)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">4 cl Wodka</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 cl Frangelico</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">2 cl Kaffeelikör oder Espresso</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">3 bis 4 cl Sahne</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Eiswürfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Muskat oder Kakao</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Vanillemasse bei schwacher Hitze unter ständigem Rühren zur Rose abziehen.</li>
+    <li>Nicht kochen.</li>
+    <li>Wodka, Frangelico und Kaffeelikör auf Eiswürfel geben.</li>
+    <li>3 bis 4 cl leicht angeschlagene Sahne obenauf setzen.</li>
+    <li>Mit Muskat oder Kakao bestäuben.</li>
+  </ol>
+</section>
+
+<section class="schritt" data-key="24-s15">
+  <div class="schritt-kopf" onclick="toggleSchritt(this)">
+    <div class="nr">15</div>
+    <div class="titel-wrap"><h3 class="schritt-titel">Dessert anrichten</h3>
+    <span class="wann">ca. 19:50 Uhr</span></div>
+    <svg class="haken" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg>
+  </div>
+  <div class="block-titel">Zutaten</div>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Bratäpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Vanillesauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Krokant-Bruch</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Puderzucker</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">Minze</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt">White Nut Russian</span></li>
+  </ul>
+  <div class="block-titel">Arbeitsschritt</div>
+  <ol class="todo">
+    <li>Bratäpfel halbieren.</li>
+    <li>Auf flachen Tellern anrichten, Vanillesauce als Spiegel darunter.</li>
+    <li>Krokant-Bruch darüber geben.</li>
+    <li>Mit Puderzucker und einer Minzspitze abschließen.</li>
+    <li>White Nut Russian im Glas dazu stellen.</li>
+  </ol>
+</section>
+</section>
+
+<section class="tag-bereich" id="bereichEinkauf">
+<h2 class="tag">Einkaufsliste</h2>
+<p class="tag-unter">Für 6 Personen: 4 Erwachsene, 1 Kind, 1 vegetarische Person. Mengen gerundet, vor dem Einkauf mit dem eigenen Vorrat abgleichen. <span id="fortschrittEinkauf"></span></p>
+
+<section class="schritt einkauf" data-key="ek1">
+  <h3 class="schritt-titel">Fleisch, Geflügel, Speck</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Entenbrust</strong> · 2 Stück à 400 g · Hauptgang Erwachsene</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Hähnchenbrustfilet</strong> · 1 Stück (150 bis 180 g) · Hauptgang Kind</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Entenersatz (Mock Duck)</strong> · 1 Portion · Vegetarische Person</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Speckwürfel</strong> · 125 g · Knödel A</span></li>
+  </ul>
+</section>
+
+<section class="schritt einkauf" data-key="ek2">
+  <h3 class="schritt-titel">Gemüse, Obst, Kräuter</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Rotkohl (Glas, Kühne)</strong> · 2 Gläser à 720 g bis 1 kg · Hauptgang</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Pastinaken</strong> · 600 g · Suppe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Birnen</strong> · 5 Stück · Suppe 2, Garnitur 1, Salat 2</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Äpfel, säuerlich</strong> · 6 Stück · Rotkohl 2, Bratäpfel 3, Salat 1</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Feldsalat</strong> · 250 g · Salat</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Zwiebeln</strong> · ca. 5 Stück · Rotkohl, Saucen, Suppe, Knödel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Karotten</strong> · 2 kleine · Saucen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Sellerie</strong> · 1 kleines Stück · Saucen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Knoblauch</strong> · 1 bis 2 Zehen · Suppe</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Zitronen</strong> · 2 Stück · Suppe, Schaum, Salat</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Limette</strong> · 1 Stück · Startgetränk</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Cranberries</strong> · ca. 100 g · Startgetränk, Bratäpfel-Füllung</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Thymian, Rosmarin, Petersilie, Minze</strong> · je 1 Bund, Minze 1 Zweig · Saucen, Knödel, Parmesan-Taler, Garnitur</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Getrocknete Steinpilze</strong> · 10 g · Gemüsesauce</span></li>
+  </ul>
+</section>
+
+<section class="schritt einkauf" data-key="ek3">
+  <h3 class="schritt-titel">Milchprodukte, Eier, Butter, Käse</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Ziegenfrischkäse</strong> · ca. 350 g · Salat 200 g, Taler 150 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Parmesan, am Stück</strong> · ca. 120 g · Parmesan-Walnuss-Taler</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Schlagsahne</strong> · ca. 500 g · Suppe 200 g, Vanillesauce 150 g, Knödel 150 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Milch</strong> · ca. 550 ml · Vanillesauce 400 ml, Knödel 155 ml</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Eier</strong> · 5 Stück · Vanillesauce 5 Eigelb, Knödel 4 Eier</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Butter</strong> · ca. 150 g · Suppe 2 EL, Bratäpfel 45 g, Saucen 60 g kalt</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Butterschmalz</strong> · ca. 250 g · Rotkohl, Saucen, Knödel, Hühnerbrust, Ente</span></li>
+  </ul>
+</section>
+
+<section class="schritt einkauf" data-key="ek4">
+  <h3 class="schritt-titel">Brot, Nüsse, Trockenes, Gewürze</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Frische Brötchen</strong> · 310 g · Knödel A 250 g, B 60 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Laugenbrötchen</strong> · 465 g · Knödel A 375 g, B 90 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Walnusskerne</strong> · ca. 250 g · Parmesan-Taler 50 g, Suppe und Salat 120 g, Bratäpfel 3 EL</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Mandeln, ganz oder gehackt</strong> · ca. 100 g · Zimt-Mandel-Krokant, Bratäpfel 3 EL</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Zucker</strong> · ca. 100 g · Krokant 50 g, Rotkohl 1 EL, Bratäpfel 2 EL, Vanille 40 bis 50 g</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Honig</strong> · ca. 6 EL · Walnüsse, Dressing, Ziegenkäse, Krokant 2 EL</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Zimt</strong> · ca. 2 TL · Krokant, Bratäpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Marzipan-Rohmasse</strong> · 75 g · Bratäpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Cranberries, getrocknet</strong> · 3 EL, siehe Cranberries oben · Bratäpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Himbeeressig</strong> · 5 EL · Himbeerdressing</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Apfelessig</strong> · 3 EL · Rotkohl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Himbeermarmelade, kernlos</strong> · 3 TL · Dressing</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Preiselbeermarmelade</strong> · 3 EL · Rotkohl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Dijonsenf</strong> · 1,5 TL · Dressing</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Olivenöl</strong> · ca. 300 ml · Dressing, Gemüsesauce, Parmesan-Taler</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Tomatenmark</strong> · 2 EL · Saucen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Sojasauce</strong> · 3 EL · Entenersatz-Marinade, Gemüsesauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Ahornsirup oder Honig</strong> · 1 TL · Entenersatz-Marinade</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Fünf-Gewürze-Pulver</strong> · ½ TL · Entenersatz-Marinade</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Lorbeerblätter, Nelken, Piment, Pfefferkörner, Zimtstangen</strong> · je nach Rezept · Rotkohl, Saucen</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Majoran, Muskat, Salz, Pfeffer</strong> · nach Bedarf · Knödel, Suppe, Saucen</span></li>
+  </ul>
+</section>
+
+<section class="schritt einkauf" data-key="ek5">
+  <h3 class="schritt-titel">Getränke</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Frangelico</strong> · ca. 0,7 l · Spritz 6 × 3 bis 4 cl, White Nut Russian 6 × 2 cl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Prosecco</strong> · 1 Flasche (0,75 l) · Spritz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Cranberrysaft</strong> · 0,5 l · Spritz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Sodawasser</strong> · 1 Flasche · Spritz</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Wodka</strong> · ca. 0,35 l · White Nut Russian</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Kaffeelikör oder Espresso</strong> · ca. 0,2 l · White Nut Russian</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Birnensaft, ungesüßt</strong> · 250 ml · Schaum (CO2-Sahnespender)</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Apfelsaft</strong> · 150 ml · Bratäpfel</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Rotwein</strong> · ca. 400 ml · Saucen, Rotkohl</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Entenfond</strong> · 400 ml · Entenfond-Sauce</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Gemüsebrühe</strong> · ca. 1,35 l · Suppe 750 ml, Gemüsesauce 250 ml, Rotkohl 300 bis 400 ml, Schaum 50 ml</span></li>
+  </ul>
+</section>
+
+<section class="schritt einkauf" data-key="ek6">
+  <h3 class="schritt-titel">Nicht vergessen</h3>
+  <ul class="zutaten">
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>CO2-Kapseln für den Sahnespender</strong> · mindestens 2, eine als Reserve</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Sojalecithin</strong> · nur nötig, wenn der Schaum ohne Spender gemacht wird</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Gasbrenner mit Gaskartusche</strong> · für die Ziegenkäse-Taler</span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Fleischthermometer</strong></span></li>
+    <li onclick="toggleZutat(this)"><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 12.5l4 4L18 8"/></svg><span class="txt"><strong>Küchengarn und ein Geschirrtuch</strong> · für die Knödelrollen</span></li>
+  </ul>
+</section>
+</section>
+
+<p class="fuss">Kästchen bleiben im Browser gespeichert. „Haken zurücksetzen“ leert die Liste. Zum Mitnehmen auf Papier „Drucken“ verwenden.</p>
+</main>
+
+<script>
+const SPEICHER = "vorbereitung-weihnachten-2026";
+
+function ladeStand(){
+  try{ return JSON.parse(localStorage.getItem(SPEICHER) || "{}"); }catch(e){ return {}; }
+}
+function speichereStand(s){
+  try{ localStorage.setItem(SPEICHER, JSON.stringify(s)); }catch(e){}
+}
+
+function zeigeTag(tag){
+  const karte = {"23":"bereich23","24":"bereich24","einkauf":"bereichEinkauf"};
+  Object.keys(karte).forEach(function(k){
+    document.getElementById(karte[k]).className = "tag-bereich" + (tag === k ? " aktiv" : "");
+  });
+  ["23","24","einkauf"].forEach(function(k){
+    document.getElementById(k === "einkauf" ? "tabEinkauf" : "tab" + k).className = tag === k ? "aktiv" : "";
+  });
+  zaehle();
+}
+
+function toggleSchritt(kopf){
+  const schritt = kopf.closest(".schritt");
+  const key = schritt.dataset.key;
+  const stand = ladeStand();
+  stand[key] = !stand[key];
+  speichereStand(stand);
+  schritt.className = "schritt" + (stand[key] ? " erledigt" : "");
+  zaehle();
+}
+
+function toggleZutat(li){
+  const schritt = li.closest(".schritt");
+  const key = schritt.dataset.key + "-z" + Array.prototype.indexOf.call(li.parentNode.children, li);
+  const stand = ladeStand();
+  stand[key] = !stand[key];
+  speichereStand(stand);
+  li.className = stand[key] ? "abgehakt" : "";
+  zaehle();
+}
+
+function zaehle(){
+  const stand = ladeStand();
+  let gesamt = 0, fertig = 0, eGesamt = 0, eFertig = 0;
+  document.querySelectorAll(".schritt").forEach(function(s){
+    const istEinkauf = s.classList.contains("einkauf");
+    if(!istEinkauf){
+      gesamt += 1;
+      if(stand[s.dataset.key]) fertig++;
+    }
+    s.querySelectorAll("ul.zutaten li").forEach(function(li, i){
+      const an = !!stand[s.dataset.key + "-z" + i];
+      if(istEinkauf){ eGesamt += 1; if(an) eFertig++; }
+      else { gesamt += 1; if(an) fertig++; }
+    });
+  });
+  document.getElementById("fortschritt").textContent = fertig + " von " + gesamt + " abgehakt";
+  const fe = document.getElementById("fortschrittEinkauf");
+  if(fe) fe.textContent = eFertig + " von " + eGesamt + " Positionen abgehakt";
+}
+
+function zuruecksetzen(){
+  if(!confirm("Alle Haken löschen (beide Tage und Einkaufsliste)?")) return;
+  speichereStand({});
+  document.querySelectorAll(".schritt").forEach(function(s){
+    s.className = s.dataset.key.indexOf("ek") === 0 ? "schritt einkauf" : "schritt";
+    s.querySelectorAll("ul.zutaten li").forEach(function(li){ li.className = ""; });
+  });
+  zaehle();
+}
+
+function stelleStandHer(){
+  const stand = ladeStand();
+  document.querySelectorAll(".schritt").forEach(function(s){
+    if(stand[s.dataset.key]) s.className = (s.classList.contains("einkauf") ? "schritt einkauf" : "schritt") + " erledigt";
+    s.querySelectorAll("ul.zutaten li").forEach(function(li, i){
+      if(stand[s.dataset.key + "-z" + i]) li.className = "abgehakt";
+    });
+  });
+  zaehle();
+}
+
+stelleStandHer();
+</script>
+</body>
+</html>
